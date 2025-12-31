@@ -11,10 +11,10 @@ spring:
       export:
         otlp:
           endpoint: http://localhost:4318/v1/traces
-#    logging:
-#      export:
-#        otlp:
-#          endpoint: http://localhost:4318/v1/logs
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
 
 management:
   tracing:
