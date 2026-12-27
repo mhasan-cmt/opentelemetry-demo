@@ -5,3 +5,16 @@ services:
       - "3000:3000"
       - "4317:4317"
       - "4318:4318"
+
+  app:
+    # Behind a profile so that `mvnw spring-boot:run` starts only grafana-lgtm
+    profiles: [app]
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      MANAGEMENT_OTLP_METRICS_EXPORT_URL: http://grafana-lgtm:4318/v1/metrics
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://grafana-lgtm:4318/v1/traces
+      MANAGEMENT_OPENTELEMETRY_LOGGING_EXPORT_OTLP_ENDPOINT: http://grafana-lgtm:4318/v1/logs
+    depends_on:
+      - grafana-lgtm
